@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function isValidEmailKey(email) {
+      return email is string && email.size() >= 5 && email.size() <= 160 && email.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$');
+    }
+
+    function isPrimaryAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'dhannviachaiyya@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/Users/$(request.auth.uid));
+    }
+
+    function hasUserProfile() {
+      return isSignedIn() && exists(/databases/$(database)/documents/Users/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isPrimaryAdmin() || (hasUserProfile() && userDoc().data.status == 'active');
+    }
+
+    function isAdmin() {
+      return isPrimaryAdmin() || (hasUserProfile() && userDoc().data.role == 'admin' && userDoc().data.status == 'active');
+    }
+
+    function isWorkerOrAdmin() {
+      return isAdmin() || (hasUserProfile() && userDoc().data.role == 'worker' && userDoc().data.status == 'active');
+    }
+
+    function isShortString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    match /Users/{userId} {
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && isValidId(userId)
+        && request.resource.data.keys().hasAll(['uid', 'email', 'name', 'role', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'active'
+        && isShortString(request.resource.data.email, 160)
+        && isShortString(request.resource.data.name, 120)
+        && isShortString(request.resource.data.createdAt, 40)
+        && (
+          (isPrimaryAdmin() && request.resource.data.role == 'admin')
+          || (!isPrimaryAdmin() && request.resource.data.role == 'client')
+          || (
+            !isPrimaryAdmin()
+            && request.resource.data.role == 'worker'
+            && request.auth.token.email != null
+            && exists(/databases/$(database)/documents/preAuthorizedWorkers/$(request.resource.data.email))
+            && request.auth.token.email.lower() == request.resource.data.email
+          )
+        );
+
+      allow update: if isSignedIn() && (
+        // Nobody can change their own role; primary admin is permanently active admin
+        (
+          isAdmin()
+          && request.auth.uid != userId
+          && (
+            resource.data.email != 'dhannviachaiyya@gmail.com'
+            || (request.resource.data.role == 'admin' && request.resource.data.status == 'active')
+          )
+          && request.resource.data.role in ['admin', 'worker', 'client']
+          && request.resource.data.status in ['active', 'disabled']
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.email == resource.data.email
+        )
+        || (
+          isPrimaryAdmin()
+          && request.auth.uid == userId
+          && request.resource.data.role == 'admin'
+          && request.resource.data.status == 'active'
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.email == resource.data.email
+        )
+      );
+
+      allow delete: if false;
+    }
+
+    match /preAuthorizedWorkers/{email} {
+      allow get: if isSignedIn() && isValidEmailKey(email) && (
+        isAdmin() || (request.auth.token.email != null && request.auth.token.email.lower() == email)
+      );
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidEmailKey(email)
+        && request.resource.data.email == email
+        && request.resource.data.role == 'worker'
+        && isShortString(request.resource.data.assignedRegion, 120)
+        && isShortString(request.resource.data.addedBy, 160)
+        && isShortString(request.resource.data.createdAt, 40);
+      allow delete: if isAdmin() && isValidEmailKey(email);
+    }
+
+    match /Products/{productId} {
+      allow get, list: if isActiveUser();
+      allow create, update: if isAdmin()
+        && isValidId(productId)
+        && request.resource.data.keys().hasAll(['id', 'name', 'category', 'price', 'cost', 'stock', 'status'])
+        && request.resource.data.id == productId
+        && isShortString(request.resource.data.name, 140)
+        && isShortString(request.resource.data.category, 60)
+        && request.resource.data.price is number && request.resource.data.price >= 0
+        && request.resource.data.cost is number && request.resource.data.cost >= 0
+        && request.resource.data.stock is number && request.resource.data.stock >= 0
+        && request.resource.data.status in ['active', 'archived'];
+      allow delete: if isAdmin();
+    }
+
+    match /Customers/{customerId} {
+      allow get, list: if isWorkerOrAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(customerId);
+    }
+
+    match /Orders/{orderId} {
+      allow get: if isActiveUser() && (isWorkerOrAdmin() || resource.data.createdBy == request.auth.uid);
+      allow list: if isActiveUser() && (isWorkerOrAdmin() || resource.data.createdBy == request.auth.uid);
+
+      allow create: if isActiveUser()
+        && isValidId(orderId)
+        && request.resource.data.keys().hasAll(['id', 'invoiceNo', 'customerId', 'createdBy', 'lines', 'total', 'status', 'createdAt'])
+        && request.resource.data.id == orderId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.lines is list
+        && request.resource.data.lines.size() >= 1
+        && request.resource.data.lines.size() <= 100
+        && request.resource.data.total is number && request.resource.data.total >= 0
+        && isShortString(request.resource.data.invoiceNo, 60)
+        && isShortString(request.resource.data.createdAt, 40)
+        && (
+          request.resource.data.status == 'pending_approval'
+          || (isAdmin() && request.resource.data.status == 'approved')
+        );
+
+      allow update, delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /CreditNotes/{creditNoteId} {
+      allow get, list: if isWorkerOrAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(creditNoteId)
+        && request.resource.data.id == creditNoteId
+        && request.resource.data.lines is list
+        && request.resource.data.lines.size() <= 100
+        && request.resource.data.amount is number && request.resource.data.amount >= 0
+        && request.resource.data.restocked is bool
+        && isShortString(request.resource.data.reason, 120)
+        && isShortString(request.resource.data.createdAt, 40);
+      allow delete: if false;
+    }
+
+    match /StockMovements/{movementId} {
+      allow get, list: if isWorkerOrAdmin();
+      allow create: if isValidId(movementId)
+        && request.resource.data.id == movementId
+        && request.resource.data.change is number
+        && isShortString(request.resource.data.reason, 240)
+        && isShortString(request.resource.data.createdAt, 40)
+        && (
+          (isAdmin() && request.resource.data.status in ['approved', 'pending'])
+          || (isWorkerOrAdmin() && request.resource.data.status == 'pending')
+        );
+      allow update: if isAdmin() && isValidId(movementId);
+      allow delete: if false;
+    }
+
+    match /Approvals/{approvalId} {
+      allow get, list: if isAdmin();
+      allow create: if isActiveUser()
+        && isValidId(approvalId)
+        && request.resource.data.id == approvalId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedBy == request.auth.uid
+        && request.resource.data.type in ['order', 'stock']
+        && request.resource.data.amount is number && request.resource.data.amount >= 0
+        && isShortString(request.resource.data.createdAt, 40);
+      allow update: if isAdmin() && isValidId(approvalId);
+      allow delete: if false;
+    }
+
+    match /ActivityLog/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(logId)
+        && request.resource.data.keys().hasAll(['id', 'who', 'action', 'details', 'createdAt'])
+        && request.resource.data.id == logId
+        && isShortString(request.resource.data.who, 160)
+        && isShortString(request.resource.data.action, 80)
+        && isShortString(request.resource.data.details, 600)
+        && isShortString(request.resource.data.createdAt, 40);
+      // Append-only audit log
+      allow update, delete: if false;
+    }
+
+    match /Settings/{docId} {
+      allow get: if isActiveUser() && docId == 'shop';
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && docId == 'shop'
+        && isShortString(request.resource.data.shopName, 120)
+        && request.resource.data.gstRate is number && request.resource.data.gstRate >= 0 && request.resource.data.gstRate <= 50
+        && request.resource.data.approvalThreshold is number && request.resource.data.approvalThreshold >= 0;
+      allow delete: if false;
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

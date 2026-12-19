@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Orders &amp; Returns</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <!-- Fixed Left Navigation Rail -->
+  <aside class="hidden md:flex md:w-rail md:flex-col md:fixed md:inset-y-0 md:left-0 bg-surface border-r border-border z-30">
+    <div class="h-16 px-md flex items-center gap-sm border-b border-border shrink-0">
+      <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+      </div>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Coorg</span>
+    </div>
+    <nav aria-label="Primary" class="flex-1 overflow-y-auto p-sm flex flex-col gap-xs">
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-body text-body-md">Home</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span class="font-body text-body-md">Catalog / Cart</span>
+      </a>
+      <a href="#" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-sm rounded bg-primary-soft text-on-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-lg">Orders</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span class="font-body text-body-md">Restock &amp; Products</span>
+      </a>
+      <div class="my-xs border-t border-border"></div>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-body text-body-md">Dashboard</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+        <span class="font-body text-body-md">KPI</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span class="font-body text-body-md">Users</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+        <span class="font-body text-body-md">Approvals</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span class="font-body text-body-md">Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="md:pl-rail min-h-screen flex flex-col">
+    <!-- TopBar -->
+    <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-md md:px-lg flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <div class="md:hidden w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+        </div>
+        <span class="font-title text-title-md text-on-surface truncate">Coorg</span>
+      </div>
+      <div class="flex items-center gap-xs md:gap-sm shrink-0">
+        <button type="button" aria-label="Share App QR" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">qr_code_2</span>
+          <span class="hidden sm:inline font-label text-label-sm">Share App</span>
+        </button>
+        <div class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface-subtle border border-border">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">D</span>
+          <span class="font-label text-label-sm text-on-surface">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-md md:p-lg pb-24 md:pb-lg max-w-[1200px] w-full mx-auto flex flex-col gap-lg">
+      <!-- Header & Orders / Returns Ledger Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Orders &amp; Returns</h1>
+        <div class="inline-flex p-xs rounded-md bg-surface border border-border gap-xs">
+          <button type="button" class="min-h-[40px] px-md rounded bg-primary text-on-primary font-label text-label-sm">Orders</button>
+          <button type="button" class="min-h-[40px] px-md rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">Returns Ledger</button>
+        </div>
+      </div>
+
+      <!-- Status Filter Chips -->
+      <div class="flex flex-wrap gap-sm">
+        <button type="button" class="min-h-[40px] px-md rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+        <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface font-label text-label-sm">Pending Approval</button>
+        <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface font-label text-label-sm">Approved</button>
+        <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface font-label text-label-sm">Rejected</button>
+        <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface font-label text-label-sm">Returned</button>
+      </div>
+
+      <!-- Orders Table (>=768px) & Cards (<768px) -->
+      <section class="bg-surface border border-border rounded-md overflow-hidden">
+        <div class="hidden md:block">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Invoice No</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Customer</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Type</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Date</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted text-right">Total (₹)</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Payment</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Order Status</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-muted text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr class="bg-primary-soft/40">
+                <td class="px-md py-sm font-mono text-mono-sm text-primary">B2B-1001</td>
+                <td class="px-md py-sm font-body text-body-md text-on-surface">Kodagu Tech Solutions</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface-muted">Business</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface-muted tabular-nums">18 Dec 2026</td>
+                <td class="px-md py-sm text-right font-label text-label-lg text-on-surface tabular-nums">₹1,69,980</td>
+                <td class="px-md py-sm"><span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Paid</span></td>
+                <td class="px-md py-sm"><span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Approved</span></td>
+                <td class="px-md py-sm text-right"><button type="button" class="font-label text-label-sm text-primary hover:underline">Inspect</button></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm font-mono text-mono-sm text-primary">RET-1004</td>
+                <td class="px-md py-sm font-body text-body-md text-on-surface">Ananya Rao</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface-muted">Retail</td>
+                <td class="px-md py-sm font-body text-body-sm text-on-surface-muted tabular-nums">17 Dec 2026</td>
+                <td class="px-md py-sm text-right font-label text-label-lg text-on-surface tabular-nums">₹79,900</td>
+                <td class="px-md py-sm"><span class="inline-flex px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm">Unpaid</span></td>
+                <td class="px-md py-sm"><span class="inline-flex px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm">Pending approval</span></td>
+                <td class="px-md py-sm text-right"><button type="button" class="font-label text-label-sm text-primary hover:underline">Inspect</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="md:hidden divide-y divide-border">
+          <div class="p-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">B2B-1001</span>
+              <span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Approved</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface">Kodagu Tech Solutions (Business)</span>
+            <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+              <span>18 Dec 2026 · Paid</span>
+              <span class="font-label text-label-lg text-on-surface">₹1,69,980</span>
+            </div>
+          </div>
+          <div class="p-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">RET-1004</span>
+              <span class="inline-flex px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm">Pending approval</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface">Ananya Rao (Retail)</span>
+            <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+              <span>17 Dec 2026 · Unpaid</span>
+              <span class="font-label text-label-lg text-on-surface">₹79,900</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Detail + Return Action Drawer/Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-start">
+        <!-- Order Detail View -->
+        <section class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-start justify-between gap-sm pb-sm border-b border-border">
+            <div>
+              <div class="flex items-center gap-sm">
+                <h2 class="font-mono text-title-md text-primary">B2B-1001</h2>
+                <span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Approved</span>
+                <span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Paid</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted mt-xs">Kodagu Tech Solutions · Due: 02 Jan 2027 (Net 15)</p>
+            </div>
+            <div class="flex gap-sm">
+              <button type="button" class="min-h-[40px] px-sm rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm">View Invoice</button>
+              <button type="button" class="min-h-[40px] px-sm rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-sm">Return</button>
+            </div>
+          </div>
+
+          <div class="divide-y divide-border text-body-sm">
+            <div class="py-sm flex justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">ProBook Aero 14</p>
+                <p class="text-on-surface-muted tabular-nums">Ordered: 2 · Returned: 0 · Unit: ₹84,990</p>
+              </div>
+              <span class="font-label text-label-lg text-on-surface tabular-nums">₹1,69,980</span>
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-border flex justify-between items-baseline">
+            <span class="font-title text-title-md text-on-surface">Order Total</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">₹1,69,980</span>
+          </div>
+
+          <!-- Embedded Returns Mini-Section -->
+          <div class="rounded bg-surface-subtle border border-border p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Returns on this order</span>
+            <p class="font-body text-body-sm text-on-surface-muted">No credit notes issued yet on B2B-1001.</p>
+          </div>
+        </section>
+
+        <!-- Return Action Modal / Drawer Card -->
+        <section aria-label="Return Action" class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-title text-title-md text-on-surface">Process Return (B2B-1001)</h2>
+            <span class="inline-flex px-sm py-xs rounded-full bg-status-info-bg text-status-info-text font-label text-label-sm">Credit Note</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="p-sm rounded bg-surface-subtle border border-border flex items-center justify-between gap-sm">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">ProBook Aero 14</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Max returnable: 2</p>
+              </div>
+              <input type="number" min="0" max="2" value="1" aria-label="Return quantity" class="w-20 min-h-[44px] rounded border-border bg-surface text-center tabular-nums font-label text-label-lg">
+            </div>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface">Return Reason</span>
+              <select class="min-h-[44px] rounded border-border bg-surface text-body-md">
+                <option selected>Defective hardware</option>
+                <option>Wrong model</option>
+                <option>Damaged packaging</option>
+                <option>Changed mind</option>
+              </select>
+            </label>
+
+            <label class="flex items-center justify-between gap-sm min-h-[44px] p-sm rounded border border-border">
+              <span class="font-body text-body-md text-on-surface">Return to sellable stock</span>
+              <input type="checkbox" class="w-5 h-5 rounded border-border text-primary focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="p-sm rounded bg-primary-soft flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-primary-soft">Credit Amount (₹)</span>
+            <span class="font-headline text-headline-md text-on-primary-soft tabular-nums">₹84,990</span>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+            Process Return &amp; Issue Credit Note
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-border z-40 grid grid-cols-5">
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label text-label-sm">Home</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="font-label text-label-sm">Catalog</span></a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-primary"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label text-label-sm">Orders</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-label text-label-sm">Restock</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label text-label-sm">Admin</span></a>
+  </nav>
+
+
+</body></html>

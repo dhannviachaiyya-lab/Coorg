@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Approvals Queue (Admin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <aside class="hidden md:flex md:w-rail md:flex-col md:fixed md:inset-y-0 md:left-0 bg-surface border-r border-border z-30">
+    <div class="h-16 px-md flex items-center gap-sm border-b border-border shrink-0">
+      <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">storefront</span></div>
+      <span class="font-title text-title-md text-on-surface">Coorg</span>
+    </div>
+    <nav aria-label="Primary" class="flex-1 overflow-y-auto p-sm flex flex-col gap-xs">
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-body text-body-md">Home</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="font-body text-body-md">Catalog / Cart</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body text-body-md">Orders</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body text-body-md">Restock &amp; Products</span></a>
+      <div class="my-xs border-t border-border"></div>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-body text-body-md">Dashboard</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-body text-body-md">KPI</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body text-body-md">Users</span></a>
+      <a href="#" aria-current="page" class="flex items-center justify-between gap-sm min-h-[44px] px-sm rounded bg-primary-soft text-on-primary-soft"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="font-label text-label-lg">Approvals</span></span><span class="px-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm tabular-nums">2</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-body text-body-md">Settings</span></a>
+    </nav>
+  </aside>
+
+  <div class="md:pl-rail min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-md md:px-lg flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <div class="md:hidden w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">storefront</span></div>
+        <span class="font-title text-title-md text-on-surface truncate">Coorg</span>
+      </div>
+      <div class="flex items-center gap-xs md:gap-sm shrink-0">
+        <button type="button" aria-label="Share App QR" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+          <span class="hidden sm:inline font-label text-label-sm">Share App</span>
+        </button>
+        <div class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface-subtle border border-border">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">D</span>
+          <span class="font-label text-label-sm text-on-surface">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-md md:p-lg pb-24 md:pb-lg max-w-[1200px] w-full mx-auto flex flex-col gap-lg">
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-lg text-on-surface">Approvals Queue</h1>
+        <div class="flex flex-wrap gap-xs p-xs rounded-md bg-surface border border-border">
+          <button type="button" class="min-h-[36px] px-sm rounded bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-xs">
+            <span>Pending</span>
+            <span class="px-xs rounded-full bg-surface text-primary tabular-nums">2</span>
+          </button>
+          <button type="button" class="min-h-[36px] px-sm rounded text-on-surface-muted font-label text-label-sm">Approved</button>
+          <button type="button" class="min-h-[36px] px-sm rounded text-on-surface-muted font-label text-label-sm">Rejected</button>
+          <button type="button" class="min-h-[36px] px-sm rounded text-on-surface-muted font-label text-label-sm">All</button>
+        </div>
+      </div>
+
+      <!-- 1. Order Approval (> ₹50,000) -->
+      <article class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm">Order Approval (&gt; ₹50,000)</span>
+              <span class="font-mono text-mono-sm text-primary">RET-1004 (Draft)</span>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface">Ananya Rao · Retail Order</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">1 × PixelNova 5G · Requested by Vikram Hegde · 17 Dec 2026, 14:20</p>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">₹79,900</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-sm items-center">
+          <input type="text" placeholder="Decision note (optional)..." class="min-h-[44px] rounded border-border bg-surface text-body-md">
+          <button type="button" class="min-h-[44px] px-md rounded bg-status-success-text text-on-primary font-label text-label-lg">Approve</button>
+          <button type="button" class="min-h-[44px] px-md rounded bg-surface border border-status-error-text text-status-error-text hover:bg-status-error-bg font-label text-label-lg">Reject</button>
+        </div>
+
+        <!-- Expandable Simulated Notification Preview -->
+        <details class="rounded bg-surface-subtle border border-border p-sm">
+          <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-sm font-label text-label-sm text-on-surface">
+            <span>Preview customer &amp; manager notifications</span>
+            <span class="inline-flex px-sm py-xs rounded-full bg-status-info-bg text-status-info-text font-label text-label-sm">Simulation, no email sent</span>
+          </summary>
+          <div class="mt-sm pt-sm border-t border-border grid grid-cols-1 md:grid-cols-2 gap-sm text-body-sm">
+            <div class="p-sm rounded bg-surface border border-border">
+              <p class="font-label text-label-sm text-primary mb-xs">Simulated customer receipt email</p>
+              <p class="text-on-surface-muted">Subject: Your Coorg order RET-1004 (₹79,900) is approved</p>
+            </div>
+            <div class="p-sm rounded bg-surface border border-border">
+              <p class="font-label text-label-sm text-primary mb-xs">Simulated manager alert</p>
+              <p class="text-on-surface-muted">Alert: High-value order RET-1004 approved by Dhannvi; stock deducted.</p>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- 2. Stock Addition Approval (qty × cost > ₹50,000) -->
+      <article class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-start justify-between gap-sm">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text font-label text-label-sm">Stock Addition Approval (&gt; ₹50,000)</span>
+              <span class="inline-flex px-sm py-xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums">4 → 9 units</span>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface">OptiShot Mirrorless (+5 units)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Unit cost: ₹86,000 · Reason: Supplier delivery · Requested by Vikram Hegde</p>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums">₹4,30,000</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-sm items-center">
+          <input type="text" placeholder="Decision note (optional)..." class="min-h-[44px] rounded border-border bg-surface text-body-md">
+          <button type="button" class="min-h-[44px] px-md rounded bg-status-success-text text-on-primary font-label text-label-lg">Approve</button>
+          <button type="button" class="min-h-[44px] px-md rounded bg-surface border border-status-error-text text-status-error-text hover:bg-status-error-bg font-label text-label-lg">Reject</button>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-border z-40 grid grid-cols-5">
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label text-label-sm">Home</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="font-label text-label-sm">Catalog</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label text-label-sm">Orders</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-label text-label-sm">Restock</span></a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-primary"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="font-label text-label-sm">Approvals</span></a>
+  </nav>
+
+
+</body></html>

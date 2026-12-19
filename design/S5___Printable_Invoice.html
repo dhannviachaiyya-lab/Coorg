@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Printable Tax Invoice</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <!-- Top Action Bar (hidden when printing) -->
+  <header class="no-print sticky top-0 z-20 bg-surface border-b border-border px-md md:px-lg py-sm flex flex-wrap items-center justify-between gap-sm">
+    <div class="flex items-center gap-sm">
+      <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span class="font-label text-label-lg">Back to Order</span>
+      </button>
+      <span class="inline-flex px-sm py-xs rounded-full bg-status-info-bg text-status-info-text font-label text-label-sm">Hidden when printing</span>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button type="button" onclick="document.getElementById(&#39;draft-watermark&#39;).toggleAttribute(&#39;hidden&#39;)" class="min-h-[44px] px-md rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle font-label text-label-sm">
+        Toggle Pending Watermark
+      </button>
+      <button type="button" onclick="window.print()" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+        <span>Print or Save as PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- A4 Paper-Styled Invoice Document Card -->
+  <main class="p-md md:p-xl max-w-[840px] mx-auto">
+    <article class="relative bg-surface border border-border rounded-md p-lg md:p-xl flex flex-col gap-lg overflow-hidden">
+      <!-- Subtle Draft Watermark (toggled when pending approval) -->
+      <div id="draft-watermark" hidden class="pointer-events-none select-none border border-status-warning-text/30 bg-status-warning-bg/60 text-status-warning-text rounded px-md py-xs self-center font-label text-label-sm">
+        Draft — Pending Admin Approval
+      </div>
+
+      <!-- Invoice Header -->
+      <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-md pb-lg border-b border-border">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Coorg</h1>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">42 Mahatma Gandhi Road, Madikeri, Kodagu, Karnataka 571201</p>
+          <p class="font-mono text-mono-sm text-on-surface-muted">GSTIN: 29AABCC8821K1Z4</p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-xs">
+          <span class="font-headline text-headline-md text-primary">Tax Invoice</span>
+          <span class="inline-flex px-sm py-xs rounded bg-primary-soft text-on-primary-soft font-mono text-mono-sm">B2B-1001</span>
+          <div class="flex flex-wrap gap-xs mt-xs">
+            <span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Paid</span>
+            <span class="inline-flex px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">Approved</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Buyer Details & Dates -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Billed To (Business)</span>
+          <p class="font-title text-title-md text-on-surface">Kodagu Tech Solutions Pvt Ltd</p>
+          <p class="font-mono text-mono-sm text-on-surface">GSTIN: 29AABCK1234F1Z5</p>
+          <p class="font-body text-body-sm text-on-surface-muted">14 College Road, Madikeri, Kodagu, Karnataka 571201</p>
+          <p class="font-body text-body-sm text-on-surface-muted">Contact: Rohan Bopanna · +91 98450 11223</p>
+        </div>
+        <div class="bg-surface-subtle border border-border rounded p-md flex flex-col gap-xs text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">Invoice Date</span>
+            <span class="font-label text-on-surface tabular-nums">18 Dec 2026</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">Due Date</span>
+            <span class="font-label text-on-surface tabular-nums">02 Jan 2027</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">Payment Terms</span>
+            <span class="font-label text-on-surface">Net 15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Line Items Table (Responsive) -->
+      <section class="border border-border rounded overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-border">
+            <tr>
+              <th class="px-md py-sm font-label text-label-sm text-on-surface-muted">Item</th>
+              <th class="px-md py-sm font-label text-label-sm text-on-surface-muted text-center">Qty</th>
+              <th class="px-md py-sm font-label text-label-sm text-on-surface-muted text-right">Unit Price (₹)</th>
+              <th class="px-md py-sm font-label text-label-sm text-on-surface-muted text-right">Line Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            <tr>
+              <td class="px-md py-sm font-body text-body-md text-on-surface">ProBook Aero 14 (16GB / 512GB)</td>
+              <td class="px-md py-sm text-center tabular-nums font-body text-body-md">2</td>
+              <td class="px-md py-sm text-right tabular-nums font-body text-body-md">₹84,990</td>
+              <td class="px-md py-sm text-right tabular-nums font-label text-label-lg">₹1,69,980</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Totals Box -->
+      <section class="flex justify-end">
+        <div class="w-full sm:w-80 bg-surface-subtle border border-border rounded p-md flex flex-col gap-xs text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">Subtotal (ex-GST)</span>
+            <span class="tabular-nums text-on-surface">₹1,44,051</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">CGST (9%)</span>
+            <span class="tabular-nums text-on-surface">₹12,964.50</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-muted">SGST (9%)</span>
+            <span class="tabular-nums text-on-surface">₹12,964.50</span>
+          </div>
+          <div class="pt-sm mt-xs border-t border-border flex justify-between items-baseline">
+            <span class="font-title text-title-md text-on-surface">Grand Total</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums">₹1,69,980</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer with QR Code & Terms -->
+      <footer class="pt-lg border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-16 h-16 border border-border rounded bg-surface p-1 flex items-center justify-center shrink-0" aria-label="Invoice verification QR code">
+            <svg viewBox="0 0 36 36" class="w-full h-full text-on-surface" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="2" width="10" height="10" rx="1"></rect><rect x="4" y="4" width="6" height="6" fill="#FFFFFF"></rect><rect x="5.5" y="5.5" width="3" height="3"></rect>
+              <rect x="24" y="2" width="10" height="10" rx="1"></rect><rect x="26" y="4" width="6" height="6" fill="#FFFFFF"></rect><rect x="27.5" y="5.5" width="3" height="3"></rect>
+              <rect x="2" y="24" width="10" height="10" rx="1"></rect><rect x="4" y="26" width="6" height="6" fill="#FFFFFF"></rect><rect x="5.5" y="27.5" width="3" height="3"></rect>
+              <rect x="15" y="4" width="3" height="3"></rect><rect x="19" y="8" width="3" height="3"></rect><rect x="15" y="14" width="6" height="6"></rect><rect x="24" y="16" width="4" height="4"></rect><rect x="16" y="24" width="4" height="4"></rect><rect x="24" y="25" width="8" height="3"></rect><rect x="28" y="30" width="4" height="4"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <p class="font-label text-label-sm text-on-surface">Thank you for your business with Coorg.</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Goods once sold are subject to our 7-day return &amp; inspection policy.</p>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+
+</body></html>

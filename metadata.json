@@ -1,0 +1,6 @@
+{
+  "name": "Coorg",
+  "description": "Coorg retail and B2B electronics store management for inventory, GST billing, returns, approvals, and Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

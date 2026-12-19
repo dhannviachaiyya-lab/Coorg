@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Share App QR, Install &amp; Offline Banner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <!-- TopBar with Install App & Share App QR -->
+  <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-md md:px-lg flex items-center justify-between gap-sm">
+    <div class="flex items-center gap-sm min-w-0">
+      <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+      </div>
+      <span class="font-title text-title-md text-on-surface truncate">Coorg</span>
+    </div>
+    <div class="flex items-center gap-xs md:gap-sm shrink-0">
+      <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">qr_code_2</span>
+        <span class="hidden sm:inline font-label text-label-sm">Share App</span>
+      </button>
+      <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-primary text-on-primary hover:bg-primary-dark">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">install_desktop</span>
+        <span class="font-label text-label-sm">Install app</span>
+      </button>
+      <div class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface-subtle border border-border">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">U</span>
+        <span class="font-label text-label-sm text-on-surface">User</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. OFFLINE BANNER (positioned directly under TopBar) -->
+  <div role="status" class="bg-status-warning-bg border-b border-status-warning-text/20 px-md md:px-lg py-sm flex items-center gap-sm text-status-warning-text">
+    <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cloud_off</span>
+    <p class="font-body text-body-sm">
+      You are offline — showing cached app shell. Live sign-in and database updates require an internet connection.
+    </p>
+  </div>
+
+  <main class="p-md md:p-xl max-w-[1000px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-lg items-start">
+    <!-- 1. SHARE APP QR MODAL -->
+    <section aria-labelledby="qr-modal-title" class="bg-surface border border-border rounded-md p-lg flex flex-col items-center text-center gap-md">
+      <div class="w-full flex items-center justify-between">
+        <h1 id="qr-modal-title" class="font-title text-title-md text-on-surface">Share App</h1>
+        <button type="button" aria-label="Close modal" class="w-[44px] h-[44px] rounded flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Crisp Square QR Code -->
+      <div class="w-48 h-48 p-md rounded-md border border-border bg-surface flex items-center justify-center" aria-label="Coorg app QR code">
+        <svg viewBox="0 0 36 36" class="w-full h-full text-on-surface" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="10" height="10" rx="1"></rect><rect x="4" y="4" width="6" height="6" fill="#FFFFFF"></rect><rect x="5.5" y="5.5" width="3" height="3"></rect>
+          <rect x="24" y="2" width="10" height="10" rx="1"></rect><rect x="26" y="4" width="6" height="6" fill="#FFFFFF"></rect><rect x="27.5" y="5.5" width="3" height="3"></rect>
+          <rect x="2" y="24" width="10" height="10" rx="1"></rect><rect x="4" y="26" width="6" height="6" fill="#FFFFFF"></rect><rect x="5.5" y="27.5" width="3" height="3"></rect>
+          <rect x="15" y="3" width="3" height="3"></rect><rect x="19" y="7" width="3" height="3"></rect><rect x="14" y="13" width="8" height="8"></rect><rect x="24" y="15" width="4" height="4"></rect><rect x="15" y="24" width="4" height="4"></rect><rect x="23" y="24" width="9" height="3"></rect><rect x="28" y="29" width="5" height="5"></rect>
+        </svg>
+      </div>
+
+      <!-- Read-only URL Box -->
+      <input type="text" readonly value="https://coorg-shop.web.app" aria-label="App URL" class="w-full min-h-[44px] rounded border-border bg-surface-subtle font-mono text-mono-sm text-center text-on-surface">
+
+      <div class="w-full grid grid-cols-2 gap-sm">
+        <button type="button" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-sm">Download QR (PNG)</button>
+        <button type="button" class="min-h-[44px] px-md rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle font-label text-label-sm">Copy link</button>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-muted">Generated securely in your browser.</p>
+    </section>
+
+    <!-- 2. INSTALL APP PROMPT & iOS SAFARI INSTRUCTIONS -->
+    <section class="flex flex-col gap-md">
+      <div class="bg-surface border border-border rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <div class="w-11 h-11 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">install_mobile</span>
+          </div>
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Install Coorg App</h2>
+            <p class="font-body text-body-sm text-on-surface-muted mt-xs">Add Coorg to your device for offline catalog browsing and faster launch.</p>
+          </div>
+        </div>
+        <button type="button" class="w-full min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+          Install app
+        </button>
+      </div>
+
+      <!-- iPhone/iPad Safari Collapsible Instruction Box -->
+      <details open class="bg-surface border border-border rounded-md p-md">
+        <summary class="cursor-pointer font-label text-label-lg text-on-surface flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">phone_iphone</span>
+          <span>On iPhone: tap Share, then Add to Home Screen</span>
+        </summary>
+        <div class="mt-md pt-md border-t border-border flex flex-col gap-sm text-body-sm text-on-surface-muted">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary">ios_share</span>
+            <span>1. Tap the <strong>Share</strong> button in Safari&#39;s bottom toolbar.</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary">add_box</span>
+            <span>2. Scroll down and tap <strong>Add to Home Screen</strong>.</span>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+
+</body></html>

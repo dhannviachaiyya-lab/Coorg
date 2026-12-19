@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Settings &amp; Google Sheet Sync (Admin)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <aside class="hidden md:flex md:w-rail md:flex-col md:fixed md:inset-y-0 md:left-0 bg-surface border-r border-border z-30">
+    <div class="h-16 px-md flex items-center gap-sm border-b border-border shrink-0">
+      <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">storefront</span></div>
+      <span class="font-title text-title-md text-on-surface">Coorg</span>
+    </div>
+    <nav aria-label="Primary" class="flex-1 overflow-y-auto p-sm flex flex-col gap-xs">
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-body text-body-md">Home</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="font-body text-body-md">Catalog / Cart</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-body text-body-md">Orders</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body text-body-md">Restock &amp; Products</span></a>
+      <div class="my-xs border-t border-border"></div>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-body text-body-md">Dashboard</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-body text-body-md">KPI</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-body text-body-md">Users</span></a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface"><span class="material-symbols-outlined text-[20px]">fact_check</span><span class="font-body text-body-md">Approvals</span></a>
+      <a href="#" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-sm rounded bg-primary-soft text-on-primary-soft"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label text-label-lg">Settings</span></a>
+    </nav>
+  </aside>
+
+  <div class="md:pl-rail min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-md md:px-lg flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <div class="md:hidden w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">storefront</span></div>
+        <span class="font-title text-title-md text-on-surface truncate">Coorg</span>
+      </div>
+      <div class="flex items-center gap-xs md:gap-sm shrink-0">
+        <button type="button" aria-label="Share App QR" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px] text-primary">qr_code_2</span>
+          <span class="hidden sm:inline font-label text-label-sm">Share App</span>
+        </button>
+        <div class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface-subtle border border-border">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">D</span>
+          <span class="font-label text-label-sm text-on-surface">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-md md:p-lg pb-24 md:pb-lg max-w-[1200px] w-full mx-auto flex flex-col gap-lg">
+      <h1 class="font-headline text-headline-lg text-on-surface">Settings &amp; Sync</h1>
+
+      <!-- Section 1: Shop Configuration -->
+      <section class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface">Shop Configuration</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Shop Name</span>
+            <input type="text" value="Coorg" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Default GST Rate %</span>
+            <input type="number" value="18" class="min-h-[44px] rounded border-border bg-surface text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Owner Name</span>
+            <input type="text" value="Dhannvi" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Owner Email</span>
+            <input type="email" value="dhannviachaiyya@gmail.com" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Approval Threshold (₹)</span>
+            <input type="number" value="50000" class="min-h-[44px] rounded border-border bg-surface text-body-md tabular-nums">
+          </label>
+          <label class="md:col-span-2 flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface">Shop Address</span>
+            <textarea rows="2" class="rounded border-border bg-surface text-body-md">42 Mahatma Gandhi Road, Madikeri, Kodagu, Karnataka 571201</textarea>
+          </label>
+        </div>
+        <div class="flex justify-end pt-sm border-t border-border">
+          <button type="button" class="min-h-[44px] px-lg rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">Save Settings</button>
+        </div>
+      </section>
+
+      <!-- Section 2: Google Sheets & Drive Sync (Admin only) -->
+      <section class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Google Sheets &amp; Drive Sync</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Spreadsheet: <strong class="text-on-surface">Coorg Data</strong></p>
+          </div>
+          <button type="button" onclick="toggleSyncState()" class="min-h-[36px] px-sm rounded border border-border bg-surface-subtle font-label text-label-sm text-on-surface">
+            Toggle Connected / Disconnected
+          </button>
+        </div>
+
+        <!-- Connected State -->
+        <div id="sync-connected" class="p-md rounded bg-surface-subtle border border-border flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">
+                <span class="w-2 h-2 rounded-full bg-status-success-text"></span>
+                Auto-sync active while app is open
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-muted">ID: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Last synced: 18 Dec 2026, 21:30</span>
+          </div>
+          <div class="flex flex-wrap gap-sm">
+            <button type="button" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">Sync now</button>
+            <a href="#" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle font-label text-label-lg">
+              <span>Open Sheet</span>
+              <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Disconnected State -->
+        <div id="sync-disconnected" hidden class="p-md rounded bg-surface-subtle border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <p class="font-body text-body-sm text-on-surface-muted">Google asks permission with your own Google account. No API secrets or service keys are stored.</p>
+          <button type="button" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg shrink-0">Connect Google Sheet</button>
+        </div>
+
+        <!-- 7 Synced Tabs -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-muted">Synced Worksheet Tabs (7)</span>
+          <div class="flex flex-wrap gap-xs">
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">Users</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">Products</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">Orders</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">Returns</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">StockMovements</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">Approvals</span>
+            <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-mono text-mono-sm">ActivityLog</span>
+          </div>
+        </div>
+
+        <details class="text-body-sm text-on-surface-muted">
+          <summary class="cursor-pointer font-label text-label-sm text-primary">Google permissions requested</summary>
+          <p class="mt-xs">Requests Google Sheets (`spreadsheets`) and Google Drive (`drive.file`) OAuth scopes strictly for the &#34;Coorg Data&#34; workbook.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-border z-40 grid grid-cols-5">
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label text-label-sm">Home</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span class="font-label text-label-sm">Catalog</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="font-label text-label-sm">Orders</span></a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-label text-label-sm">Restock</span></a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-primary"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label text-label-sm">Settings</span></a>
+  </nav>
+
+  <script>
+    function toggleSyncState() {
+      document.getElementById('sync-connected').toggleAttribute('hidden');
+      document.getElementById('sync-disconnected').toggleAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

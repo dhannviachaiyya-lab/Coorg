@@ -1,0 +1,527 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coorg — Catalog, Product Detail &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="84d9ca755640e617===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#173A5B',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'canvas': '#F4F6F9',
+        'on-canvas': '#1A1C1F',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1C1F',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#1A1C1F',
+        'on-surface-muted': '#5A5F66',
+        'border': '#D8E0EA',
+        'status-success-bg': '#DCFCE7',
+        'status-success-text': '#166534',
+        'status-warning-bg': '#FEF3C7',
+        'status-warning-text': '#92400E',
+        'status-error-bg': '#FEE2E2',
+        'status-error-text': '#991B1B',
+        'status-info-bg': '#E2E8F0',
+        'status-info-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'rail': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas text-on-canvas font-body min-h-screen antialiased">
+  <!-- Fixed Left Navigation Rail -->
+  <aside class="hidden md:flex md:w-rail md:flex-col md:fixed md:inset-y-0 md:left-0 bg-surface border-r border-border z-30">
+    <div class="h-16 px-md flex items-center gap-sm border-b border-border shrink-0">
+      <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+      </div>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Coorg</span>
+    </div>
+    <nav aria-label="Primary" class="flex-1 overflow-y-auto p-sm flex flex-col gap-xs">
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Home</span>
+      </a>
+      <a href="#" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-sm rounded bg-primary-soft text-on-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Catalog / Cart</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Orders</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Restock &amp; Products</span>
+      </a>
+      <div class="my-xs border-t border-border"></div>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">KPI</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Users</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Approvals</span>
+      </a>
+      <a href="#" class="flex items-center gap-sm min-h-[44px] px-sm rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Shell Wrapper -->
+  <div class="md:pl-rail min-h-screen flex flex-col">
+    <!-- TopBar -->
+    <header class="sticky top-0 z-20 h-16 bg-surface border-b border-border px-md md:px-lg flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <div class="md:hidden w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Coorg</span>
+      </div>
+      <div class="flex items-center gap-xs md:gap-sm shrink-0">
+        <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-primary text-on-primary hover:bg-primary-dark">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Cart (2)</span>
+        </button>
+        <button type="button" aria-label="Share App QR" class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">qr_code_2</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm">Share App</span>
+        </button>
+        <div class="inline-flex items-center gap-xs min-h-[44px] px-sm rounded bg-surface-subtle border border-border">
+          <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-sm font-label">D</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-md md:p-lg pb-24 md:pb-lg max-w-[1200px] w-full mx-auto flex flex-col gap-lg">
+      <!-- View Switcher: Catalog | Product Detail | Cart & Checkout -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Catalog &amp; Checkout</h1>
+        <div class="inline-flex p-xs rounded-md bg-surface border border-border gap-xs">
+          <button type="button" onclick="showTab(&#39;catalog&#39;)" id="tab-catalog" class="min-h-[40px] px-md rounded bg-primary text-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Catalog</span>
+          </button>
+          <button type="button" onclick="showTab(&#39;detail&#39;)" id="tab-detail" class="min-h-[40px] px-md rounded text-on-surface-muted hover:text-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Product Detail</span>
+          </button>
+          <button type="button" onclick="showTab(&#39;checkout&#39;)" id="tab-checkout" class="min-h-[40px] px-md rounded text-on-surface-muted hover:text-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Cart &amp; Checkout (2)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. CATALOG VIEW -->
+      <section id="panel-catalog" class="flex flex-col gap-md">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+          <div class="md:col-span-2 relative">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search SKU, product name, or category..." class="w-full min-h-[44px] pl-11 pr-md bg-surface border border-border rounded text-body-md text-on-surface">
+          </div>
+          <select aria-label="Sort products" class="min-h-[44px] px-md bg-surface border border-border rounded text-body-md text-on-surface">
+            <option>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-primary text-on-primary"><span data-design-text-token="label-sm" class="font-label text-label-sm">All</span></button>
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Laptops</span></button>
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Cameras</span></button>
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Smartphones</span></button>
+          <button type="button" class="min-h-[40px] px-md rounded-full bg-surface border border-border text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Audio</span></button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="h-36 rounded bg-surface-subtle border border-border flex items-center justify-center text-on-surface-muted">
+                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">laptop_mac</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Laptops</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ProBook Aero 14</h2>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-success-bg text-status-success-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">In stock</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹84,990</span>
+              <button type="button" onclick="showTab(&#39;detail&#39;)" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">View &amp; Add</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="h-36 rounded bg-surface-subtle border border-border flex items-center justify-center text-on-surface-muted">
+                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">headphones</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Audio</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SonicMax ANC Headphones</h2>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Low: 6 left</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹24,990</span>
+              <button type="button" onclick="showTab(&#39;detail&#39;)" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">View &amp; Add</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-md flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <div class="h-36 rounded bg-surface-subtle border border-border flex items-center justify-center text-on-surface-muted">
+                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">smartphone</span>
+              </div>
+              <div class="flex items-start justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Smartphones</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PixelNova 5G</h2>
+                </div>
+                <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-warning-bg text-status-warning-text tabular-nums">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Low: 8 left</span>
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-sm border-t border-border">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹79,900</span>
+              <button type="button" onclick="showTab(&#39;detail&#39;)" class="min-h-[44px] px-md rounded bg-primary text-on-primary hover:bg-primary-dark">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">View &amp; Add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. PRODUCT DETAIL VIEW -->
+      <section id="panel-detail" hidden class="bg-surface border border-border rounded-md p-md md:p-lg grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <div class="h-64 md:h-80 rounded-md bg-surface-subtle border border-border flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-[64px]" aria-hidden="true">laptop_mac</span>
+        </div>
+        <div class="flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Laptops</span>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-status-success-bg text-status-success-text">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">In stock</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">ProBook Aero 14</h2>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹84,990 <span class="text-body-sm font-body text-on-surface-muted">(incl. 18% GST)</span></p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              14-inch anti-glare IPS display, 16GB LPDDR5 RAM, 512GB NVMe SSD, aluminum chassis with dual Thunderbolt ports. Ideal for B2B workstation deployments.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-md pt-md border-t border-border">
+            <div class="inline-flex items-center border border-border rounded bg-surface">
+              <button type="button" aria-label="Decrease quantity" class="w-[44px] h-[44px] flex items-center justify-center text-on-surface hover:bg-surface-subtle">−</button>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg px-md tabular-nums">1</span>
+              <button type="button" aria-label="Increase quantity" class="w-[44px] h-[44px] flex items-center justify-center text-on-surface hover:bg-surface-subtle">+</button>
+            </div>
+            <button type="button" onclick="showTab(&#39;checkout&#39;)" class="flex-1 min-h-[44px] px-lg rounded bg-primary text-on-primary hover:bg-primary-dark inline-flex items-center justify-center gap-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to cart</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CART & CHECKOUT -->
+      <section id="panel-checkout" class="grid grid-cols-1 lg:grid-cols-3 gap-lg items-start">
+        <!-- Left 2 cols: Cart Items + Customer Details -->
+        <div class="lg:col-span-2 flex flex-col gap-md">
+          <!-- Cart Items (Table on >=768px, Cards on <768px) -->
+          <div class="bg-surface border border-border rounded-md overflow-hidden">
+            <div class="px-md py-sm bg-surface-subtle border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cart Items (2)</h2>
+            </div>
+            <div class="hidden md:block">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th class="px-md py-sm text-label-sm font-label text-on-surface-muted">Product</th>
+                    <th class="px-md py-sm text-label-sm font-label text-on-surface-muted text-right">Unit Price</th>
+                    <th class="px-md py-sm text-label-sm font-label text-on-surface-muted text-center">Qty</th>
+                    <th class="px-md py-sm text-label-sm font-label text-on-surface-muted text-right">Line Total</th>
+                    <th class="px-md py-sm text-label-sm font-label text-on-surface-muted text-right">Remove</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-lg text-on-surface">ProBook Aero 14</td>
+                    <td class="px-md py-sm text-right tabular-nums text-body-md">₹84,990</td>
+                    <td class="px-md py-sm text-center tabular-nums text-body-md">2</td>
+                    <td class="px-md py-sm text-right tabular-nums font-label text-label-lg">₹1,69,980</td>
+                    <td class="px-md py-sm text-right"><button type="button" aria-label="Remove item" class="text-status-error-text hover:underline text-label-sm">Remove</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-md py-sm font-label text-label-lg text-on-surface">SonicMax ANC Headphones</td>
+                    <td class="px-md py-sm text-right tabular-nums text-body-md">₹24,990</td>
+                    <td class="px-md py-sm text-center tabular-nums text-body-md">1</td>
+                    <td class="px-md py-sm text-right tabular-nums font-label text-label-lg">₹24,990</td>
+                    <td class="px-md py-sm text-right"><button type="button" aria-label="Remove item" class="text-status-error-text hover:underline text-label-sm">Remove</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="md:hidden divide-y divide-border">
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex justify-between gap-sm">
+                  <span class="font-label text-label-lg text-on-surface">ProBook Aero 14</span>
+                  <button type="button" class="text-status-error-text text-label-sm">Remove</button>
+                </div>
+                <div class="flex justify-between text-body-sm text-on-surface-muted tabular-nums">
+                  <span>₹84,990 × 2</span>
+                  <span class="font-label text-label-lg text-on-surface">₹1,69,980</span>
+                </div>
+              </div>
+              <div class="p-md flex flex-col gap-xs">
+                <div class="flex justify-between gap-sm">
+                  <span class="font-label text-label-lg text-on-surface">SonicMax ANC Headphones</span>
+                  <button type="button" class="text-status-error-text text-label-sm">Remove</button>
+                </div>
+                <div class="flex justify-between text-body-sm text-on-surface-muted tabular-nums">
+                  <span>₹24,990 × 1</span>
+                  <span class="font-label text-label-lg text-on-surface">₹24,990</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Details Toggle: Retail vs Business (B2B) -->
+          <div class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Customer Details</h2>
+              <div class="inline-flex p-xs rounded bg-surface-subtle border border-border gap-xs">
+                <button type="button" onclick="toggleOrderType(&#39;retail&#39;)" id="btn-retail" class="min-h-[36px] px-sm rounded text-label-sm font-label text-on-surface-muted">Retail</button>
+                <button type="button" onclick="toggleOrderType(&#39;b2b&#39;)" id="btn-b2b" class="min-h-[36px] px-sm rounded bg-primary text-on-primary text-label-sm font-label">Business (B2B)</button>
+              </div>
+            </div>
+
+            <!-- Retail Fields -->
+            <div id="fields-retail" hidden class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Customer Name</span>
+                <input type="text" placeholder="Full name" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Email</span>
+                <input type="email" placeholder="customer@email.com" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+              </label>
+            </div>
+
+            <!-- Business (B2B) Fields -->
+            <div id="fields-b2b" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Business Name</span>
+                <input type="text" value="Kodagu Tech Solutions Pvt Ltd" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">GSTIN</span>
+                <input type="text" value="29AABCK1234F1Z5" class="min-h-[44px] rounded border-border bg-surface font-mono text-mono-sm">
+                <span class="text-label-sm text-on-surface-muted">Format: 22AAAAA0000A1Z5</span>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Contact Name &amp; Phone</span>
+                <input type="text" value="Rohan Bopanna · +91 98450 11223" class="min-h-[44px] rounded border-border bg-surface text-body-md">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Payment Terms</span>
+                <select class="min-h-[44px] rounded border-border bg-surface text-body-md">
+                  <option>Due on receipt</option>
+                  <option selected>Net 15</option>
+                  <option>Net 30</option>
+                </select>
+              </label>
+              <label class="md:col-span-2 flex flex-col gap-xs">
+                <span class="text-label-sm font-label text-on-surface">Full Billing Address</span>
+                <textarea rows="2" class="rounded border-border bg-surface text-body-md">14 College Road, Madikeri, Kodagu, Karnataka 571201</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Col: Order Summary -->
+        <aside class="bg-surface border border-border rounded-md p-md md:p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Order Summary</h2>
+          <div class="flex flex-col gap-sm text-body-md">
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">Subtotal (ex-GST)</span>
+              <span class="tabular-nums text-on-surface">₹1,65,229</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-on-surface-muted">GST included (18%)</span>
+              <span class="tabular-nums text-on-surface">₹29,741</span>
+            </div>
+            <div class="pt-sm border-t border-border flex justify-between items-baseline">
+              <span class="font-title text-title-md text-on-surface">Grand Total</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums">₹1,94,970</span>
+            </div>
+          </div>
+
+          <!-- > ₹50,000 Approval Warning Banner -->
+          <div class="rounded bg-status-warning-bg border border-status-warning-text/20 p-sm flex items-start gap-sm text-status-warning-text">
+            <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">
+              Orders above ₹50,000 require Admin approval before stock is deducted and invoice is final.
+            </p>
+          </div>
+
+          <button type="button" class="w-full min-h-[44px] px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+            Place Order
+          </button>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-border z-40 grid grid-cols-5">
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+      <span class="font-label text-label-sm">Catalog</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+      <span class="font-label text-label-sm">Orders</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+      <span class="font-label text-label-sm">Restock</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center min-h-[56px] py-xs text-on-surface-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+      <span class="font-label text-label-sm">Admin</span>
+    </a>
+  </nav>
+
+  <script>
+    function showTab(tab) {
+      ['catalog', 'detail', 'checkout'].forEach(function (id) {
+        var panel = document.getElementById('panel-' + id);
+        var btn = document.getElementById('tab-' + id);
+        if (id === tab) {
+          panel.removeAttribute('hidden');
+          btn.className = 'min-h-[40px] px-md rounded bg-primary text-on-primary';
+        } else {
+          panel.setAttribute('hidden', '');
+          btn.className = 'min-h-[40px] px-md rounded text-on-surface-muted hover:text-on-surface';
+        }
+      });
+    }
+    function toggleOrderType(type) {
+      var retail = document.getElementById('fields-retail');
+      var b2b = document.getElementById('fields-b2b');
+      var btnR = document.getElementById('btn-retail');
+      var btnB = document.getElementById('btn-b2b');
+      if (type === 'retail') {
+        retail.removeAttribute('hidden');
+        b2b.setAttribute('hidden', '');
+        btnR.className = 'min-h-[36px] px-sm rounded bg-primary text-on-primary text-label-sm font-label';
+        btnB.className = 'min-h-[36px] px-sm rounded text-label-sm font-label text-on-surface-muted';
+      } else {
+        b2b.removeAttribute('hidden');
+        retail.setAttribute('hidden', '');
+        btnB.className = 'min-h-[36px] px-sm rounded bg-primary text-on-primary text-label-sm font-label';
+        btnR.className = 'min-h-[36px] px-sm rounded text-label-sm font-label text-on-surface-muted';
+      }
+    }
+  </script>
+
+
+</body></html>
